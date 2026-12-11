@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcoLoop Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">♻ EcoLoop</a>
+    <nav><span id="memberName">Community Member</span><a href="#activity">Activity</a></nav>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">UNIVERSITY OF VENDA COMMUNITY</p>
+        <h1>Small actions. Greener campus.</h1>
+        <p>Track your recycling and see the difference you make.</p>
+      </div>
+      <a class="button" href="#log-form">＋ Log recycling</a>
+    </section>
+
+    <section class="stats" aria-label="Recycling summary">
+      <article class="stat"><span>Total points</span><strong id="totalPoints">0</strong></article>
+      <article class="stat"><span>Weight recycled</span><strong id="totalWeight">0.00 kg</strong></article>
+      <article class="stat"><span>Entries logged</span><strong id="entryCount">0</strong></article>
+    </section>
+
+    <section class="panel form-panel" id="log-form">
+      <h2>Log recycling activity</h2>
+      <p class="muted">Record the material and weight you recycled. Points are demonstration values.</p>
+      <form id="recyclingForm">
+        <label>Material
+          <select id="material" required>
+            <option value="">Choose material</option>
+            <option>Plastic</option><option>Glass</option><option>Paper</option>
+            <option>Metal</option><option>E-waste</option>
+          </select>
+        </label>
+        <label>Weight (kg)
+          <input id="weight" type="number" min="0.01" max="1000" step="0.01" required>
+        </label>
+        <label>Notes (optional)
+          <textarea id="notes" maxlength="255" placeholder="Add a short note"></textarea>
+        </label>
+        <button class="button" type="submit">Save entry</button>
+        <p id="formMessage" class="success" role="status" hidden></p>
+      </form>
+    </section>
+
+    <section class="panel" id="activity">
+      <h2>Recent recycling activity</h2>
+      <p class="muted" id="emptyMessage">No recycling activity yet. Add your first entry to get started.</p>
+      <div class="table-wrap">
+        <table id="activityTable" hidden>
+          <thead><tr><th>Material</th><th>Weight</th><th>Points</th><th>Date</th></tr></thead>
+          <tbody id="activityRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="footnote">Demo prototype: entries are saved in this browser on this device only.</p>
+  </main>
+  <script src="js/app.js"></script>
+</body>
+</html>
